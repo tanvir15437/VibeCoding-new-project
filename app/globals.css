@@ -1,26 +1,526 @@
+/* ==========================================================================
+   GLOBAL STYLES — Design System (Tailwind CSS v4)
+   --------------------------------------------------------------------------
+   Every design token lives in this file. Tokens declared inside @theme
+   become BOTH a CSS variable (var(--color-primary-500)) AND a Tailwind
+   utility (bg-primary-500). Prefer the utilities in components.
+
+   TABLE OF CONTENTS
+     1. Imports
+     2. Design tokens  (@theme)
+        2.1  Colors — brand palettes
+        2.2  Colors — status & accent
+        2.3  Colors — data visualization
+        2.4  Colors — semantic
+        2.5  Typography — font families
+        2.6  Typography — font weights
+        2.7  Typography — type scale (size + line-height)
+     3. Responsive token overrides
+     4. Base element styles
+     5. Text style utilities
+        5.1  Headings
+        5.2  Title large · Title
+        5.3  Body · Body small
+        5.4  Caption · Caption small
+
+   RULES OF THUMB
+     • Add / change a token  → section 2 (a utility is generated automatically).
+     • Change it per screen  → section 3 (override the variable, not the class).
+     • Never hard-code hex values or px font sizes in components.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. IMPORTS
+   ========================================================================== */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+/* ==========================================================================
+   2. DESIGN TOKENS
+   `static` → every variable is always emitted, even if no class uses it,
+   so var(--token) is safe to use in plain CSS as well.
+   ========================================================================== */
+
+@theme static {
+
+  /* ------------------------------------------------------------------------
+     2.1  COLORS — BRAND PALETTES
+     Usage: bg-primary-500 · text-text-primary-500 · border-stroke-300
+            bg-primary-500/20 (with opacity)
+     ------------------------------------------------------------------------ */
+
+  /* Primary */
+  --color-primary-50:  #fefaf9;
+  --color-primary-100: #fdeee9;
+  --color-primary-200: #fbddd3;
+  --color-primary-300: #fabeaa;
+  --color-primary-400: #f96b39;
+  --color-primary-500: #f74608;
+  --color-primary-600: #e14007;
+  --color-primary-700: #af3206;
+  --color-primary-800: #882704;
+  --color-primary-900: #681b03;
+
+  /* Secondary */
+  --color-secondary-50:  #e6e6e6;
+  --color-secondary-100: #b0b0b0;
+  --color-secondary-200: #8a8a8a;
+  --color-secondary-300: #545454;
+  --color-secondary-400: #333333;
+  --color-secondary-500: #000000;
+  --color-secondary-600: #000000;
+  --color-secondary-700: #000000;
+  --color-secondary-800: #000000;
+  --color-secondary-900: #000000;
+
+  /* Complementary */
+  --color-complementary-50:  #e7f0ee;
+  --color-complementary-100: #b5d0ca;
+  --color-complementary-200: #91b9b1;
+  --color-complementary-300: #5f998d;
+  --color-complementary-400: #408577;
+  --color-complementary-500: #106655;
+  --color-complementary-600: #0f5d4d;
+  --color-complementary-700: #0b483c;
+  --color-complementary-800: #09382f;
+  --color-complementary-900: #072f24;
+
+  /* Stroke (borders, dividers) */
+  --color-stroke-50:  #fcfcfc;
+  --color-stroke-100: #f6f6f6;
+  --color-stroke-200: #f2f2f2;
+  --color-stroke-300: #ececec;
+  --color-stroke-400: #e8e8e8;
+  --color-stroke-500: #e2e2e2;
+  --color-stroke-600: #cecece;
+  --color-stroke-700: #a0a0a0;
+  --color-stroke-800: #7c7c7c;
+  --color-stroke-900: #5f5f5f;
+
+  /* Text primary (headings, main copy) */
+  --color-text-primary-50:  #e7e9ec;
+  --color-text-primary-100: #b5bbbe;
+  --color-text-primary-200: #929a98;
+  --color-text-primary-300: #606c6a;
+  --color-text-primary-400: #41504d;
+  --color-text-primary-500: #112420;
+  --color-text-primary-600: #0f211d;
+  --color-text-primary-700: #0c1a17;
+  --color-text-primary-800: #091412;
+  --color-text-primary-900: #070f0d;
+
+  /* Text secondary (supporting copy) */
+  --color-text-secondary-50:  #efefef;
+  --color-text-secondary-100: #cecece;
+  --color-text-secondary-200: #b7b7b7;
+  --color-text-secondary-300: #969696;
+  --color-text-secondary-400: #818181;
+  --color-text-secondary-500: #626262;
+  --color-text-secondary-600: #595959;
+  --color-text-secondary-700: #464646;
+  --color-text-secondary-800: #363636;
+  --color-text-secondary-900: #292929;
+
+
+  /* ------------------------------------------------------------------------
+     2.2  COLORS — STATUS & ACCENT
+     Feedback colors (trends, badges, alerts) + one accent hue.
+     Same shade set for every palette: 50 · 100 · 400 · 500 · 600 · 700
+     Usage: text-success-600 · bg-danger-50 · from-accent-400
+     ------------------------------------------------------------------------ */
+
+  /* Success (positive trend, "Normal" priority) */
+  --color-success-50:  #ecfdf3;
+  --color-success-100: #d1fadf;
+  --color-success-400: #4ade80;
+  --color-success-500: #22a55a;
+  --color-success-600: #16a34a;
+  --color-success-700: #15803d;
+
+  /* Warning ("Medium" priority, highlights) */
+  --color-warning-50:  #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f5b70a;
+  --color-warning-600: #d99a06;
+  --color-warning-700: #b47b05;
+
+  /* Danger (negative trend, "High" priority, deadlines) */
+  --color-danger-50:  #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-400: #f87171;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  /* Info */
+  --color-info-50:  #eff4ff;
+  --color-info-100: #dbe5fe;
+  --color-info-400: #6b8cf5;
+  --color-info-500: #3b5bdb;
+  --color-info-600: #2f4ac0;
+  --color-info-700: #253b99;
+
+  /* Accent (purple) */
+  --color-accent-50:  #f5f3ff;
+  --color-accent-100: #ede9fe;
+  --color-accent-400: #a78bfa;
+  --color-accent-500: #8b5cf6;
+  --color-accent-600: #7c3aed;
+  --color-accent-700: #6d28d9;
+
+
+  /* ------------------------------------------------------------------------
+     2.3  COLORS — DATA VISUALIZATION
+     Ordered series colors for charts. Use in order: chart-1, chart-2, ...
+     Usage: fill="var(--color-chart-1)" · bg-chart-1
+     ------------------------------------------------------------------------ */
+
+  --color-chart-1: var(--color-primary-500);
+  --color-chart-2: var(--color-complementary-500);
+  --color-chart-3: #f5821f;
+  --color-chart-4: var(--color-info-500);
+
+
+  /* ------------------------------------------------------------------------
+     2.4  COLORS — SEMANTIC
+     Page-level roles. Point them at palette tokens, never raw hex
+     (white is the only exception).
+     Usage: bg-background · text-foreground
+     ------------------------------------------------------------------------ */
+
+  --color-background: #ffffff;
+  --color-foreground: var(--color-text-primary-500);
+
+
+  /* ------------------------------------------------------------------------
+     2.5  TYPOGRAPHY — FONT FAMILIES
+     --font-plus-jakarta-sans / --font-geist-mono are injected by next/font
+     in app/layout.tsx. The quoted names are fallbacks only.
+     Usage: font-primary · font-sans (same font) · font-mono
+     ------------------------------------------------------------------------ */
+
+  --font-primary: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --font-sans:    var(--font-primary);
+  --font-mono:    var(--font-geist-mono), ui-monospace, monospace;
+
+
+  /* ------------------------------------------------------------------------
+     2.6  TYPOGRAPHY — FONT WEIGHTS
+     Usage: font-regular · font-medium · font-semibold · font-bold
+     ------------------------------------------------------------------------ */
+
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+
+  /* ------------------------------------------------------------------------
+     2.7  TYPOGRAPHY — TYPE SCALE
+     Each step defines:
+       --text-{step}                → font size      (class: text-{step})
+       --leading-{step}             → line height    (class: leading-{step})
+       --text-{step}--line-height   → makes text-{step} set the line height too
+     ------------------------------------------------------------------------ */
+
+  /* Headings ------------------------------------------- size / line-height */
+  --text-h1: 56px;   --leading-h1: 120%;   --text-h1--line-height: var(--leading-h1);
+  --text-h2: 48px;   --leading-h2: 120%;   --text-h2--line-height: var(--leading-h2);
+  --text-h3: 44px;   --leading-h3: 125%;   --text-h3--line-height: var(--leading-h3);
+  --text-h4: 36px;   --leading-h4: 130%;   --text-h4--line-height: var(--leading-h4);
+  --text-h5: 32px;   --leading-h5: 130%;   --text-h5--line-height: var(--leading-h5);
+  --text-h6: 24px;   --leading-h6: 135%;   --text-h6--line-height: var(--leading-h6);
+
+  /* Titles */
+  --text-title-large: 20px;   --leading-title-large: 150%;   --text-title-large--line-height: var(--leading-title-large);
+  --text-title:       18px;   --leading-title:       150%;   --text-title--line-height:       var(--leading-title);
+
+  /* Body */
+  --text-body:       16px;   --leading-body:       160%;   --text-body--line-height:       var(--leading-body);
+  --text-body-small: 14px;   --leading-body-small: 160%;   --text-body-small--line-height: var(--leading-body-small);
+
+  /* Captions */
+  --text-caption:       12px;   --leading-caption:       160%;   --text-caption--line-height:       var(--leading-caption);
+  --text-caption-small: 10px;   --leading-caption-small: 160%;   --text-caption-small--line-height: var(--leading-caption-small);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ==========================================================================
+   3. RESPONSIVE TOKEN OVERRIDES
+   Override the variables, not the classes — every heading-*, text-h*,
+   and <h1>–<h6> picks the new value up automatically.
+   ========================================================================== */
+
+@layer base {
+
+  /* Mobile: below Tailwind's `md` breakpoint (768px) */
+  @media (max-width: 767px) {
+    :root {
+      --text-h1: 36px;
+      --text-h2: 32px;
+      --text-h3: 30px;
+      --text-h4: 26px;
+      --text-h5: 24px;
+      --text-h6: 20px;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* ==========================================================================
+   4. BASE ELEMENT STYLES
+   Inside @layer base so any Tailwind class on the element still wins.
+   (Tailwind's preflight already resets margins.)
+   ========================================================================== */
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-primary);
+  }
+
+  h1 { @apply heading-1; }
+  h2 { @apply heading-2; }
+  h3 { @apply heading-3; }
+  h4 { @apply heading-4; }
+  h5 { @apply heading-5; }
+  h6 { @apply heading-6; }
+}
+
+
+/* ==========================================================================
+   5. TEXT STYLE UTILITIES
+   One class = font-size + line-height + font-weight.
+   Naming: {style}-{weight} → e.g. body-medium, caption-small-bold
+   Works with variants: md:heading-2 · hover:body-semibold
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   5.1  HEADINGS
+   heading-1 … heading-5 → bold · heading-6 → regular
+   -------------------------------------------------------------------------- */
+
+@utility heading-1 {
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility heading-2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility heading-3 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility heading-4 {
+  font-size: var(--text-h4);
+  line-height: var(--leading-h4);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility heading-5 {
+  font-size: var(--text-h5);
+  line-height: var(--leading-h5);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility heading-6 {
+  font-size: var(--text-h6);
+  line-height: var(--leading-h6);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Heading 6 — weight variants (24px / 135%) */
+
+@utility heading-6-regular {
+  font-size: var(--text-h6);
+  line-height: var(--leading-h6);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility heading-6-medium {
+  font-size: var(--text-h6);
+  line-height: var(--leading-h6);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility heading-6-semibold {
+  font-size: var(--text-h6);
+  line-height: var(--leading-h6);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility heading-6-bold {
+  font-size: var(--text-h6);
+  line-height: var(--leading-h6);
+  font-weight: var(--font-weight-bold);
+}
+
+
+/* --------------------------------------------------------------------------
+   5.2  TITLE LARGE (20px / 150%) · TITLE (18px / 150%)
+   -------------------------------------------------------------------------- */
+
+@utility title-large-regular {
+  font-size: var(--text-title-large);
+  line-height: var(--leading-title-large);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility title-large-medium {
+  font-size: var(--text-title-large);
+  line-height: var(--leading-title-large);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility title-large-semibold {
+  font-size: var(--text-title-large);
+  line-height: var(--leading-title-large);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility title-large-bold {
+  font-size: var(--text-title-large);
+  line-height: var(--leading-title-large);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility title-regular {
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility title-medium {
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility title-semibold {
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility title-bold {
+  font-size: var(--text-title);
+  line-height: var(--leading-title);
+  font-weight: var(--font-weight-bold);
+}
+
+
+/* --------------------------------------------------------------------------
+   5.3  BODY (16px / 160%) · BODY SMALL (14px / 160%)
+   -------------------------------------------------------------------------- */
+
+@utility body-regular {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility body-medium {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility body-semibold {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility body-bold {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility body-small-regular {
+  font-size: var(--text-body-small);
+  line-height: var(--leading-body-small);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility body-small-medium {
+  font-size: var(--text-body-small);
+  line-height: var(--leading-body-small);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility body-small-semibold {
+  font-size: var(--text-body-small);
+  line-height: var(--leading-body-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility body-small-bold {
+  font-size: var(--text-body-small);
+  line-height: var(--leading-body-small);
+  font-weight: var(--font-weight-bold);
+}
+
+
+/* --------------------------------------------------------------------------
+   5.4  CAPTION (12px / 160%) · CAPTION SMALL (10px / 160%)
+   -------------------------------------------------------------------------- */
+
+@utility caption-regular {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility caption-medium {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility caption-semibold {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility caption-bold {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--font-weight-bold);
+}
+
+@utility caption-small-regular {
+  font-size: var(--text-caption-small);
+  line-height: var(--leading-caption-small);
+  font-weight: var(--font-weight-regular);
+}
+
+@utility caption-small-medium {
+  font-size: var(--text-caption-small);
+  line-height: var(--leading-caption-small);
+  font-weight: var(--font-weight-medium);
+}
+
+@utility caption-small-semibold {
+  font-size: var(--text-caption-small);
+  line-height: var(--leading-caption-small);
+  font-weight: var(--font-weight-semibold);
+}
+
+@utility caption-small-bold {
+  font-size: var(--text-caption-small);
+  line-height: var(--leading-caption-small);
+  font-weight: var(--font-weight-bold);
 }
